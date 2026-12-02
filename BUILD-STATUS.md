@@ -92,9 +92,39 @@ Changes made because of this test:
   but did not displace the winner: its buy reason (brunch) is weaker than
   a grandson's game and its laugh splits across two asides.
 
-## Submission
+## Submission — BLOCKED on thinking_priced (usage rows), not yet submitted
 
-- Submission id: (filled after submit)
-- Claim code: (filled after submit)
-- Stage / checks: (filled after submit)
-- Submitted: (filled after submit)
+- Status 2026-12-02 ~21:35 WIB: entry BUILT, UJI passed, repo public and
+  verified, bundle written — but NOT submitted. `check` (with transcripts):
+  14 passed, 1 failed. The single failure is `thinking_priced`: the bundle
+  carries 0 usage rows (at least 1 required). Usage rows for a Muse app
+  session are written only when that session's run completes, so no bundle
+  made inside this run could carry them.
+- Bundle: `transcripts.tar.gz`, 16,644,294 bytes,
+  sha256 7769a3e90fed9b2c4d712ffedea22c67ad02ce8a30899dcbfb198cc1b5a57744.
+  Sessions in it: this build session
+  (5ca4bccc-d265-45d0-873d-7cc17d7bd60f), the requesting main-agent session
+  (926bf5d3-64ec-41e2-a33e-21566e9a5b2b), and an earlier session that wrote
+  files this build read (9dfa3fb7-7746-4691-b6a4-f858fab07ca4).
+- Everything else passes: competition_open, snapshot (8 files at
+  d1d4c28f401959b7458cc5efcd45d021fa944bca), license_osi, entrypoint
+  (main.ts, node22), repo_created_after_open, transcripts_present,
+  transcripts_recorded, thinking_wellformed, thinking_in_window,
+  thinking_reproduces (80.6%, 179/222 lines), thinking_turns (74),
+  thinking_revised (final content from 3 write/edit messages),
+  transcripts_run_record (handed-off prompt + parent chain OK),
+  thinking_own_work. thinking_fresh is a note only (1 credited line from
+  the 9dfa3fb7 session predates the anchor line; does not reject).
+- Resume (for the main agent, after this subagent run completes and its
+  usage rows are written): copy the usage rows for the three agent ids
+  above out of muse.db into a .jsonl file, re-bundle with
+  `--muse-usage <file>` (same flags as `.tmp/bundle.log`), re-run check
+  with `--transcripts transcripts.tar.gz` until all pass, then submit with
+  the bundle + `--competition u-azazex-sell-sunscreen-to-a-vampire-77171bae
+  --repo-url https://github.com/Sidik9991/makefun-sunscreen-vampire
+  --commit d1d4c28f401959b7458cc5efcd45d021fa944bca --keypair
+  makefun-keypair.json --kit kit` before the deadline 2026-12-03 12:50 UTC.
+- Submission id: (not yet submitted)
+- Claim code: (not yet submitted)
+- Stage / checks: (not yet submitted)
+- Submitted: (not yet submitted)
